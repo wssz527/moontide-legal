@@ -3,86 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>月引 Moontide 隐私政策与用户协议</title>
+<title>月引（Moontide）隐私政策与用户协议</title>
+<meta name="description" content="月引（Moontide）HarmonyOS 独立第三方 Kimi Code 远程控制客户端隐私政策与用户协议">
 <style>
-:root{--ink:#12141c;--muted:#5c6070;--line:#e6e8ef;--accent:#1b2a6b}
+:root{
+  color-scheme:light dark;
+  --bg:#fbfbfd;
+  --card:#f2f4fb;
+  --ink:#12141c;
+  --body:#23252f;
+  --muted:#5c6070;
+  --line:#e6e8ef;
+  --accent:#1783ff;
+  --code-bg:#eef0f6;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121212;
+    --card:#1d1f26;
+    --ink:#f2f4f8;
+    --body:#d8dce6;
+    --muted:#9aa0ae;
+    --line:#2b2e38;
+    --accent:#5aa5ff;
+    --code-bg:#232630;
+  }
+}
 *{box-sizing:border-box}
-body{margin:0;background:#fbfbfd;color:var(--ink);font:16px/1.75 -apple-system,"PingFang SC","Noto Sans SC",system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:56px 22px 96px}
-h1{font-size:30px;line-height:1.3;margin:0 0 6px}
-.sub{color:var(--muted);font-size:14px;margin-bottom:36px}
-h2{font-size:19px;margin:40px 0 10px;padding-top:22px;border-top:1px solid var(--line)}
-p,li{color:#23252f}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:52px 22px 96px}
+h1{font-size:28px;line-height:1.3;margin:0 0 8px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:28px}
+.nav{display:flex;gap:16px;font-size:14px;margin-bottom:24px}
+h2{font-size:19px;margin:38px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+p,li{color:var(--body)}
 ul{padding-left:22px}
 li{margin:6px 0}
-.note{background:#f2f4fb;border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 6px 6px 0;margin:18px 0}
-code{background:#eef0f6;padding:1px 5px;border-radius:4px;font-size:14px}
-footer{margin-top:48px;color:var(--muted);font-size:13px}
-a{color:var(--accent)}
+.note{background:var(--card);border-left:3px solid var(--accent);padding:13px 16px;border-radius:0 8px 8px 0;margin:18px 0;color:var(--body)}
+code{background:var(--code-bg);padding:1px 6px;border-radius:4px;font-size:14px}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <main>
-<h1>月引 Moontide 隐私政策</h1>
-<div class="sub">最后更新：2026 年 11 月 26 日 · 适用版本：1.0.0 及以后</div>
+<h1>月引（Moontide）隐私政策与用户协议</h1>
+<div class="sub">政策版本：2026-11-29-v2 · 最后更新：2026 年 11 月 29 日 · 开发者：我叫拉拉呀（个人开发者）</div>
+<nav class="nav">
+  <a href="#privacy">隐私政策</a>
+  <a href="#agreement">用户协议</a>
+  <a href="#contact">反馈与联系</a>
+</nav>
 
-<div class="note">月引（英文名 Moontide，包名 <code>com.moontide.remote</code>）是一款由个人开发者独立开发的第三方非官方客户端，用于在 HarmonyOS 设备上远程连接用户自己电脑上运行的 Kimi Code。本应用与 Kimi 官方无隶属关系，未获得官方授权或背书。</div>
+<div class="note">月引（英文名 Moontide，包名 <code>com.moontide.remote</code>）由「我叫拉拉呀」独立开发，是一款第三方开源 HarmonyOS 客户端，用于连接用户自己电脑上运行的 Kimi Code 远程服务。月引与 Kimi、月之暗面（Moonshot AI）没有隶属、授权或合作关系。</div>
 
-<h2>一、我们处理哪些信息</h2>
+<section id="privacy">
+<h2>一、政策适用范围</h2>
+<p>本政策适用于月引（包名 <code>com.moontide.remote</code>），由「我叫拉拉呀」开发。应用在手机、折叠屏或平板上呈现会话、进度和操作入口，不代管你的云端对话存储，所有指令执行、编译与文件操作均在你授权连接的宿主机电脑上处理。</p>
+
+<h2>二、网络通信与服务处理</h2>
+<p>网络权限（<code>ohos.permission.INTERNET</code>、<code>ohos.permission.GET_NETWORK_INFO</code>）仅在你同意本政策后，用于主动登录、配对、连接电脑、使用远程功能以及恢复你已授权的连接。</p>
 <ul>
-<li><b>登录凭证</b>：你在应用内登录远程服务时产生的令牌或 Cookie。它们仅保存在本机应用沙箱中，并通过系统提供的密钥库能力加密存储。</li>
-<li><b>设备与配对信息</b>：你电脑的设备标识、连接地址、在线状态，用于在设备列表中展示与切换。</li>
-<li><b>会话内容</b>：你输入的提示词、会话记录、工具调用结果。这些数据由你的电脑产生并通过网络在你与本机之间传输。</li>
-<li><b>你主动选择的文件</b>：当你在对话中引用电脑文件或上传手机图片、文档时，应用会读取你选中的文件并发送到你的电脑。应用不会扫描或上传你未选择的文件。</li>
-<li><b>运行日志</b>：用于定位崩溃与异常的本地日志，仅保存在本机，不会自动上传。</li>
+<li>为展示和操作远端会话，应用会按操作需要与你选择的 Kimi Code 中转服务（<code>code-rc.kimi.com</code> / <code>code-rc.kimi.ai</code>）或你自建的直连宿主机交换会话凭证、设备与会话标识、消息、工作区路径、你主动选取的文件及远端结果。</li>
+<li>登录过程可能通过应用内网页或系统浏览器打开 Kimi Code 的授权页面，你的账号密码不会保存在开发者处。</li>
+<li>远端内容由相应服务或你的宿主机处理，其保存、传输加密及删除规则以对应服务政策和宿主机配置为准。开发者本身不运营存储你对话、提示词或代码文件的服务器。</li>
 </ul>
 
-<h2>二、我们不收集哪些信息</h2>
+<h2>三、本机保存的信息</h2>
 <ul>
-<li>不收集通讯录、短信、通话记录、精确定位、日历等与功能无关的信息。</li>
-<li>不读取其他应用的沙箱数据，不尝试获取官方 Kimi 客户端的登录态。</li>
-<li>不接入任何第三方广告、统计或用户画像 SDK。</li>
+<li><b>登录凭证</b>：应用使用 HarmonyOS 系统安全存储（<code>AssetStoreKit</code>，必要时结合系统密钥库加密保存）在本机保存中转会话凭证和直连凭证。</li>
+<li><b>本地偏好与缓存</b>：应用使用 <code>PersistenceV2</code> 与本机应用沙箱数据库保存协议同意版本、界面偏好（主题、字号、最近使用 Skills、分组折叠状态等）与设备/会话摘要，以便在本机快速恢复。</li>
+<li><b>同意前零联网</b>：在你同意本政策前，应用仅在本机读取启动偏好和协议同意状态，不发起远程连接或业务采集。系统支持华为标准化隐私托管时，应用还会查询系统记录的授权结果。</li>
 </ul>
 
-<h2>三、信息如何被使用</h2>
-<p>上述信息仅用于实现应用的核心功能：登录你的远程服务、展示设备与会话、传输对话与文件、展示套餐额度与用量。我们不会将信息用于广告投放或出售给任何第三方。</p>
-
-<h2>四、信息的存储与传输</h2>
+<h2>四、按需使用的系统能力与权限</h2>
 <ul>
-<li>登录凭证与偏好设置保存在本机，凭证通过系统密钥库加密。</li>
-<li>会话与设备数据保存在本机应用沙箱内的数据库中。</li>
-<li>应用与你的电脑之间的通信使用你配置的服务端点，传输过程由该端点与服务自身的协议保护。</li>
-<li>卸载应用会删除本机保存的数据；你也可以在应用设置中主动清理会话、设备与登录凭证。</li>
+<li><b>相机扫码</b>：仅在你主动点击扫码配对时调用系统扫码能力读取电脑配对码。</li>
+<li><b>系统相册与文件选择器</b>：仅在你主动选择上传附件或导出记录/诊断报告时调用系统选择器，应用只访问你明确选中的文件或保存位置，不会扫描未选择的文件。</li>
+<li><b>通知与鸿蒙实况窗</b>：用于展示远端任务运行、权限审批或完成状态。通知可在「设置 → 外观与阅读」或系统设置中关闭；鸿蒙实况窗随系统能力与权益按需启用。</li>
+<li><b>智感握姿（<code>ohos.permission.DETECT_GESTURE</code>）</b>：仅在设备支持且功能开启时，通过系统握姿感应调整部分底部交互按钮侧边，可在「设置 → 对话习惯」中随时关闭。</li>
+<li><b>触感反馈（<code>ohos.permission.VIBRATE</code>）</b>：用于审批与部分操作的振动提示，可在「设置 → 对话习惯」中随时关闭。</li>
 </ul>
 
-<h2>五、第三方服务</h2>
-<p>当你在应用内使用远程控制功能时，数据会发送到你自己部署或使用的 Kimi Code 服务端点。该端点的数据处理行为由你与该服务的提供方决定，不受本应用控制。应用本身不向任何其他第三方服务器发送数据。</p>
-
-<h2>六、你的权利</h2>
+<h2>五、应用不主动收集的信息</h2>
 <ul>
-<li>查看与修改：在应用设置中查看账户、设备与偏好。</li>
-<li>删除：在设置中清理会话记录、移除设备、退出登录；卸载应用可清除全部本机数据。</li>
-<li>撤回同意：停止使用并卸载应用即可。</li>
+<li>不收集地理位置、通讯录、短信、通话记录、日历、软件安装列表或广告追踪标识。</li>
+<li>不读取其他应用的沙箱数据，不尝试获取官方 Kimi 客户端登录态。</li>
+<li>不接入任何第三方广告、统计分析或用户画像 SDK。</li>
+<li>不会自动上传运行日志或诊断报告；导出脱敏诊断报告完全由你主动触发并由你自行决定是否分享。</li>
+</ul>
+
+<h2>六、查阅、管理与撤回授权</h2>
+<ul>
+<li>在应用内「设置 → 关于与反馈 → 协议与隐私」可随时查阅完整《用户协议》与本《隐私政策》。</li>
+<li>你可随时在该页面点击「撤回隐私授权」。撤回后，月引会立即停止远程连接、清除本机登录态与全部中转及直连凭证，并退出应用；再次使用时需重新同意。</li>
+<li>卸载应用也会清除本机沙箱中的全部偏好与缓存数据。已导出的文件、Kimi Code 服务或你宿主机上的内容请在对应位置管理。</li>
 </ul>
 
 <h2>七、未成年人保护</h2>
-<p>本应用面向具备完全民事行为能力的开发者与技术用户，不面向未成年人提供独立服务。若你为未成年人，请在监护人指导下使用。</p>
+<p>本应用面向具备完全民事行为能力的开发者与技术用户，不面向不满 14 周岁的未成年人提供独立服务，也不会主动收集未成年人的个人信息。</p>
 
-<h2>八、政策更新</h2>
-<p>当功能或数据处理方式发生实质变化时，我们会在本页面更新内容并调整“最后更新”日期。继续使用即表示你接受更新后的政策。</p>
+<h2>八、政策版本与更新</h2>
+<p>本政策当前版本为 <code>2026-11-29-v2</code>。当功能或数据处理方式发生实质变化并需要重新取得同意时，我们会同步更新本页面与应用内正文，并在应用继续使用前弹窗提示。</p>
+</section>
 
-<h2>九、联系我们</h2>
-<p>如对本政策有任何疑问、意见或投诉，可通过应用内反馈渠道或下述邮箱联系开发者：<br><a href="mailto:moontide.app@gmail.com">moontide.app@gmail.com</a></p>
-
-<h2>附：用户协议要点</h2>
+<section id="agreement">
+<h2>九、月引用户协议</h2>
 <ul>
-<li>本应用为第三方非官方工具，按“现状”提供，不对上游服务的可用性、连续性与数据安全作出承诺。</li>
-<li>你应自行确保所使用的远程服务端点合法合规，并对通过本应用传输的内容负责。</li>
-<li>禁止将本应用用于侵犯他人权益、绕过访问控制或任何违法用途。</li>
-<li>因上游接口调整、账号策略变化导致的功能不可用，开发者不承担赔偿责任。</li>
+<li><b>应用与适用范围</b>：本协议适用于月引（包名 <code>com.moontide.remote</code>），由「我叫拉拉呀」开发。月引是独立开发的第三方 HarmonyOS 客户端，可连接 Kimi Code 远程服务，与 Kimi、月之暗面（Moonshot AI）没有隶属、授权或合作关系。</li>
+<li><b>登录与授权连接</b>：请仅连接你有权管理的电脑、账号和工作区。请妥善保管会话凭证，并在确认目标设备、目录和指令后再发送消息、传输文件或批准操作。远端权限与实际执行结果由连接的服务与宿主机决定。</li>
+<li><b>服务及会话记录</b>：月引按「现状」提供，不代管你的云端对话存储，也不对上游服务的可用性、连续性与接口变动承担担保责任。Kimi Code 账号、模型、额度及远端会话的保存和删除由相应服务或你的宿主机处理，并适用其对应协议与隐私政策。</li>
+<li><b>合规使用与开源许可</b>：禁止将本应用用于侵犯他人权益、绕过访问控制或任何违法用途。本应用客户端源码基于 MIT 协议开源在 <a href="https://github.com/wssz527/moontide" rel="noopener">github.com/wssz527/moontide</a>。</li>
 </ul>
+</section>
 
-<footer>月引 Moontide · 个人开发者 · 本页面为应用上架所需的隐私政策与用户协议说明页。</footer>
+<section id="contact">
+<h2>十、问题反馈与联系我们</h2>
+<p>你可在应用内「设置 → 关于与反馈 → 问题反馈」导出不含对话正文与登录凭证的脱敏本机诊断报告。如对本隐私政策、用户协议或应用使用有任何疑问、建议或合规反馈，请通过项目开源仓库提交 Issue：</p>
+<p><a href="https://github.com/wssz527/moontide/issues" rel="noopener">https://github.com/wssz527/moontide/issues</a></p>
+</section>
+
+<footer>月引（Moontide）· 开发者：我叫拉拉呀 · <a href="https://github.com/wssz527/moontide" rel="noopener">GitHub 开源仓库</a></footer>
 </main>
 </body>
 </html>
